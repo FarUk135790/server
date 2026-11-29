@@ -48,5 +48,6 @@
               name="Books"
               parent="menu_library_root"
               action="action_library_book"
+              groups="library_rental.group_library_librarian"
               sequence="10"/>
 </odoo>

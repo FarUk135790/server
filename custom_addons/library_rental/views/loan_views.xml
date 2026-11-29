@@ -3,15 +3,17 @@
         <field name="name">library.loan.list</field>
         <field name="model">library.loan</field>
         <field name="arch" type="xml">
-            <list>
+            <list decoration-danger="is_overdue">
                 <field name="copy_id"/>
                 <field name="book_id"/>
                 <field name="book_author"/>
-                <field name="member_id"/>
+                <field name="member_id" groups="library_rental.group_library_librarian"/>
                 <field name="loan_date"/>
                 <field name="due_date"/>
                 <field name="return_date"/>
+                <field name="fine_amount"/>
                 <field name="state"/>
+                <field name="is_overdue" invisible="1"/>
             </list>
         </field>
     </record>
@@ -25,10 +27,11 @@
                     <group>
                         <group string="Loan">
                             <field name="copy_id"/>
-                            <field name="member_id"/>
+                            <field name="member_id" groups="library_rental.group_library_librarian"/>
                             <field name="loan_date"/>
                             <field name="due_date"/>
                             <field name="return_date"/>
+                            <field name="fine_amount"/>
                             <field name="state"/>
                         </group>
                         <group string="Copy and book">
@@ -39,7 +42,7 @@
                             <field name="book_isbn"/>
                             <field name="book_publish_year"/>
                         </group>
-                        <group string="Member">
+                        <group string="Member" groups="library_rental.group_library_librarian">
                             <field name="member_name"/>
                             <field name="membership_number"/>
                         </group>
@@ -55,9 +58,24 @@
         <field name="view_mode">list,form</field>
     </record>
 
+    <record id="action_library_my_loans" model="ir.actions.act_window">
+        <field name="name">Мої видачі</field>
+        <field name="res_model">library.loan</field>
+        <field name="view_mode">list,form</field>
+        <field name="context"
+               eval="{'create': False, 'edit': False, 'delete': False}"/>
+    </record>
+
     <menuitem id="menu_library_loan"
-              name="Loans"
+              name="Всі видачі"
               parent="menu_library_root"
               action="action_library_loan"
+              groups="library_rental.group_library_librarian"
               sequence="20"/>
+    <menuitem id="menu_library_my_loans"
+              name="Мої видачі"
+              parent="menu_library_root"
+              action="action_library_my_loans"
+              groups="library_rental.group_library_reader"
+              sequence="21"/>
 </odoo>

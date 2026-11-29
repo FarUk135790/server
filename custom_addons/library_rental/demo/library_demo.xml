@@ -82,29 +82,25 @@
         <field name="copy_id" ref="copy_hobbit_001"/>
         <field name="member_id" ref="member_oksana"/>
         <field name="loan_date" eval="(DateTime.today() - relativedelta(days=3)).strftime('%Y-%m-%d')"/>
-        <field name="due_date" eval="(DateTime.today() + relativedelta(days=11)).strftime('%Y-%m-%d')"/>
         <field name="state">active</field>
     </record>
     <record id="loan_dune_taras" model="library.loan">
         <field name="copy_id" ref="copy_dune_001"/>
         <field name="member_id" ref="member_taras"/>
         <field name="loan_date" eval="(DateTime.today() - relativedelta(days=8)).strftime('%Y-%m-%d')"/>
-        <field name="due_date" eval="(DateTime.today() + relativedelta(days=6)).strftime('%Y-%m-%d')"/>
         <field name="state">active</field>
     </record>
     <record id="loan_pride_iryna" model="library.loan">
         <field name="copy_id" ref="copy_pride_001"/>
         <field name="member_id" ref="member_iryna"/>
         <field name="loan_date" eval="(DateTime.today() - relativedelta(days=25)).strftime('%Y-%m-%d')"/>
-        <field name="due_date" eval="(DateTime.today() - relativedelta(days=11)).strftime('%Y-%m-%d')"/>
-        <field name="return_date" eval="(DateTime.today() - relativedelta(days=13)).strftime('%Y-%m-%d')"/>
+        <field name="return_date" eval="(DateTime.today() - relativedelta(days=9)).strftime('%Y-%m-%d')"/>
         <field name="state">returned</field>
     </record>
     <record id="loan_1984_taras" model="library.loan">
         <field name="copy_id" ref="copy_1984_001"/>
         <field name="member_id" ref="member_taras"/>
         <field name="loan_date" eval="(DateTime.today() - relativedelta(days=2)).strftime('%Y-%m-%d')"/>
-        <field name="due_date" eval="(DateTime.today() + relativedelta(days=12)).strftime('%Y-%m-%d')"/>
         <field name="state">active</field>
     </record>
 </odoo>

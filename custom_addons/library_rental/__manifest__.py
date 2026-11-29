@@ -4,6 +4,7 @@
     'category': 'Services',
     'depends': ['base'],
     'data': [
+        'security/library_security.xml',
         'security/ir.model.access.csv',
         'views/book_views.xml',
         'views/loan_views.xml',
