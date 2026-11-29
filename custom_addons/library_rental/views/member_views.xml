@@ -7,7 +7,6 @@
             <list>
                 <field name="name"/>
                 <field name="membership_number"/>
-                <field name="user_id"/>
             </list>
         </field>
     </record>
@@ -21,7 +20,6 @@
                     <group>
                         <field name="name"/>
                         <field name="membership_number"/>
-                        <field name="user_id"/>
                     </group>
                 </sheet>
             </form>
