@@ -24,6 +24,15 @@
         <field name="arch" type="xml">
             <form>
                 <sheet>
+                    <header>
+                        <button name="%(library_rental.action_library_return_wizard)d"
+                                type="action"
+                                string="Оформити повернення"
+                                class="btn-primary"
+                                invisible="state != 'active'"
+                                groups="library_rental.group_library_librarian"
+                                context="{'default_loan_id': id}"/>
+                    </header>
                     <group>
                         <group string="Loan">
                             <field name="copy_id"/>

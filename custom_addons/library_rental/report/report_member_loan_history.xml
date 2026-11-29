@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_member_loan_history">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <main class="page">
+                        <h2>Історія видач читача</h2>
+                        <h3>
+                            <span t-field="doc.name"/>
+                        </h3>
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Назва книги</th>
+                                    <th>Дата видачі</th>
+                                    <th>Дата повернення</th>
+                                    <th>Стан видачі</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="loans"
+                                   t-value="env['library.loan'].search([('member_id', '=', doc.id)], order='loan_date desc')"/>
+                                <tr t-foreach="loans" t-as="loan">
+                                    <td>
+                                        <span t-field="loan.book_id.name"/>
+                                    </td>
+                                    <td>
+                                        <span t-field="loan.loan_date"/>
+                                    </td>
+                                    <td>
+                                        <span t-field="loan.return_date"/>
+                                    </td>
+                                    <td>
+                                        <span t-field="loan.state"/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </main>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_member_loan_history" model="ir.actions.report">
+        <field name="name">Історія видач читача</field>
+        <field name="model">library.member</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">library_rental.report_member_loan_history</field>
+        <field name="report_file">library_rental.report_member_loan_history</field>
+        <field name="binding_model_id" ref="model_library_member"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>
