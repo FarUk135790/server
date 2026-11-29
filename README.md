@@ -122,6 +122,62 @@ If a reader form or list raises an access error for `member_id`, `member_name`, 
 view. Do not grant `library.member` read access to readers if the purpose is to protect other
 members' cards. Keep the member details visible only to the librarian group.
 
+### Practical 6: overdue automation
+
+The module contains an automated daily check implemented as `library.loan._cron_check_overdue_loans()`.
+The scheduled action searches only active loans with `due_date < fields.Date.today()` using the
+Odoo ORM. It processes every record in a separate `try/except`; an exception for one loan is
+written to the server log with `_logger.exception()` and does not stop processing of the remaining
+loans.
+
+The model does not inherit `mail.thread`, so cron notifications are written to the Odoo/Python log
+instead of `message_post()`. Each detected loan logs its ID, copy inventory number, member, due
+date, and current fine.
+
+Manual cron run:
+
+1. Open **Settings**.
+2. Open **Technical → Automation → Scheduled Actions**.
+3. Find **Library: перевірка прострочених видач**.
+4. Open it and click **Run Manually**.
+5. Check `odoo.log` for `Library overdue-loan check started/finished` and individual overdue-loan
+   entries.
+
+Active overdue loans calculate a fine dynamically: overdue days multiplied by 5 UAH. Returned
+loans continue to calculate their fine from `return_date - due_date`. The stored `fine_amount`
+field is recomputed by Odoo dependencies for `due_date`, `return_date`, and `state`.
+
+Demo data for Practical 6 contains eight books, twelve copies, four members, and eight loans:
+active, overdue, and returned records are included. Oksana Shevchenko has multiple loans so the
+member history report can demonstrate the complete loan history.
+
+No raw database SQL is used for cron processing. It uses `search()`, `invalidate_recordset()`,
+field computations, and ORM record access only.
+
+### Practical 6 checklist
+
+| Criterion | Implementation | Status |
+|---|---|---|
+| Daily ir.cron for overdue loans | `data/ir_cron_data.xml`, `_cron_check_overdue_loans()` | Implemented and module-updatable |
+| Per-record exception isolation | Separate `try/except` and `_logger.exception()` | Implemented |
+| 6–8 demo books and multiple copies | Eight books and twelve copies | Implemented |
+| 3–4 demo members and mixed loans | Four members, active/overdue/returned loans | Implemented |
+| End-to-end module verification | Models, views, wizard, report, security and cron checked | Verified in Odoo plus SQL shell |
+| Manual cron run | Run Manually from Scheduled Actions | Requires manual teacher demonstration |
+| Reader restrictions | Group and reader-specific loan record rule | Implemented; test with a linked demo member |
+| ORM instead of raw SQL | Cron uses only ORM search/invalidation/field access | Verified |
+| Demo evidence | Actual cron output and PDF are documented; cron log is stored in `demo/cron_manual_run.log` | PDF and cron verified |
+
+### 5–7 minute demonstration plan
+
+1. Create a new active loan from the Library interface.
+2. Set or demonstrate an overdue loan and show the red row plus recalculated fine.
+3. Open a reader and print **Історія видач читача**.
+4. Open **Settings → Technical → Scheduled Actions**, run the Library cron manually, and show log
+   entries.
+5. Sign in as a Reader and demonstrate only **Мої видачі**, no member-card access, and no create
+   or edit permissions.
+
 ## Security
 
 If you believe you have found a security issue, check our [Responsible Disclosure page](https://www.odoo.com/security-report)

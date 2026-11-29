@@ -1,0 +1,14 @@
+Library overdue-loan check manual run
+Database: Odoobtw
+Cron XML ID: library_rental.ir_cron_library_check_overdue_loans
+Model method: library.loan._cron_check_overdue_loans()
+Result: {'processed': 3, 'errors': 0}
+Overdue search count: 3
+PDF member history: valid PDF, 23359 bytes
+Final demo counts:
+- 8 books
+- 12 copies
+- 4 members
+- 8 loans
+- 5 active loans
+- 3 returned loans

@@ -6,6 +6,7 @@
     'data': [
         'security/library_security.xml',
         'security/ir.model.access.csv',
+        'data/ir_cron_data.xml',
         'views/book_views.xml',
         'views/member_views.xml',
         'views/return_wizard_views.xml',

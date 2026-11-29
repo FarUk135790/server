@@ -1,10 +1,12 @@
 import datetime
+import logging
 
 from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
 
 _LOAN_PERIOD_DAYS = 14
 _FINE_PER_DAY = 5
+_logger = logging.getLogger(__name__)
 
 
 class Loan(models.Model):
@@ -88,11 +90,15 @@ class Loan(models.Model):
                 else False
             )
 
-    @api.depends('due_date', 'return_date')
+    @api.depends('due_date', 'return_date', 'state')
     def _compute_fine_amount(self):
+        today = fields.Date.today()
         for loan in self:
-            if loan.return_date and loan.due_date and loan.return_date > loan.due_date:
+            if loan.state == 'returned' and loan.return_date and loan.due_date and loan.return_date > loan.due_date:
                 late_days = (loan.return_date - loan.due_date).days
+                loan.fine_amount = late_days * _FINE_PER_DAY
+            elif loan.state == 'active' and loan.due_date and today > loan.due_date:
+                late_days = (today - loan.due_date).days
                 loan.fine_amount = late_days * _FINE_PER_DAY
             else:
                 loan.fine_amount = 0.0
@@ -106,6 +112,53 @@ class Loan(models.Model):
                 and loan.due_date
                 and loan.due_date < today
             )
+
+    @api.model
+    def _cron_check_overdue_loans(self):
+        today = fields.Date.today()
+        overdue_loans = self.search([
+            ('state', '=', 'active'),
+            ('due_date', '<', today),
+        ])
+        processed = 0
+        errors = 0
+
+        _logger.info(
+            'Library overdue-loan check started: %s record(s)',
+            len(overdue_loans),
+        )
+
+        for loan in overdue_loans:
+            try:
+                loan.invalidate_recordset(['fine_amount', 'is_overdue'])
+                fine_amount = loan.fine_amount
+                overdue = loan.is_overdue
+                _logger.info(
+                    'Overdue loan id=%s copy=%s member=%s due=%s overdue=%s fine=%s',
+                    loan.id,
+                    loan.copy_id.inventory_number,
+                    loan.member_id.name,
+                    loan.due_date,
+                    overdue,
+                    fine_amount,
+                )
+                processed += 1
+            except Exception:
+                errors += 1
+                _logger.exception(
+                    'Failed to process overdue library loan id=%s',
+                    loan.id,
+                )
+
+        _logger.info(
+            'Library overdue-loan check finished: processed=%s errors=%s',
+            processed,
+            errors,
+        )
+        return {
+            'processed': processed,
+            'errors': errors,
+        }
 
     @api.onchange('copy_id')
     def _onchange_copy_id(self):

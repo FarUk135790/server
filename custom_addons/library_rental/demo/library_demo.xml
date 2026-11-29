@@ -23,6 +23,30 @@
         <field name="isbn">9780451524935</field>
         <field name="publish_year">1949</field>
     </record>
+    <record id="book_little_prince" model="library.book">
+        <field name="name">The Little Prince</field>
+        <field name="author">Antoine de Saint-Exupery</field>
+        <field name="isbn">9780156013987</field>
+        <field name="publish_year">1943</field>
+    </record>
+    <record id="book_war_and_peace" model="library.book">
+        <field name="name">War and Peace</field>
+        <field name="author">Leo Tolstoy</field>
+        <field name="isbn">9781400079988</field>
+        <field name="publish_year">1869</field>
+    </record>
+    <record id="book_great_gatsby" model="library.book">
+        <field name="name">The Great Gatsby</field>
+        <field name="author">F. Scott Fitzgerald</field>
+        <field name="isbn">9780743273565</field>
+        <field name="publish_year">1925</field>
+    </record>
+    <record id="book_catcher" model="library.book">
+        <field name="name">The Catcher in the Rye</field>
+        <field name="author">J. D. Salinger</field>
+        <field name="isbn">9780316769488</field>
+        <field name="publish_year">1951</field>
+    </record>
 
     <record id="copy_hobbit_001" model="library.copy">
         <field name="book_id" ref="book_the_hobbit"/>
@@ -49,11 +73,6 @@
         <field name="inventory_number">PAP-001</field>
         <field name="condition">good</field>
     </record>
-    <record id="copy_pride_002" model="library.copy">
-        <field name="book_id" ref="book_pride_and_prejudice"/>
-        <field name="inventory_number">PAP-002</field>
-        <field name="condition">new</field>
-    </record>
     <record id="copy_1984_001" model="library.copy">
         <field name="book_id" ref="book_nineteen_eighty_four"/>
         <field name="inventory_number">1984-001</field>
@@ -62,6 +81,31 @@
     <record id="copy_1984_002" model="library.copy">
         <field name="book_id" ref="book_nineteen_eighty_four"/>
         <field name="inventory_number">1984-002</field>
+        <field name="condition">good</field>
+    </record>
+    <record id="copy_little_prince_001" model="library.copy">
+        <field name="book_id" ref="book_little_prince"/>
+        <field name="inventory_number">PRN-001</field>
+        <field name="condition">good</field>
+    </record>
+    <record id="copy_little_prince_002" model="library.copy">
+        <field name="book_id" ref="book_little_prince"/>
+        <field name="inventory_number">PRN-002</field>
+        <field name="condition">new</field>
+    </record>
+    <record id="copy_war_001" model="library.copy">
+        <field name="book_id" ref="book_war_and_peace"/>
+        <field name="inventory_number">WAR-001</field>
+        <field name="condition">good</field>
+    </record>
+    <record id="copy_gatsby_001" model="library.copy">
+        <field name="book_id" ref="book_great_gatsby"/>
+        <field name="inventory_number">GAT-001</field>
+        <field name="condition">good</field>
+    </record>
+    <record id="copy_catcher_001" model="library.copy">
+        <field name="book_id" ref="book_catcher"/>
+        <field name="inventory_number">CAT-001</field>
         <field name="condition">good</field>
     </record>
 
@@ -77,30 +121,60 @@
         <field name="name">Iryna Bondar</field>
         <field name="membership_number">LIB-0003</field>
     </record>
+    <record id="member_andrii" model="library.member">
+        <field name="name">Andrii Melnyk</field>
+        <field name="membership_number">LIB-0004</field>
+    </record>
 
-    <record id="loan_hobbit_oksana" model="library.loan">
+    <record id="loan_hobbit_oksana_overdue" model="library.loan">
         <field name="copy_id" ref="copy_hobbit_001"/>
         <field name="member_id" ref="member_oksana"/>
-        <field name="loan_date" eval="(DateTime.today() - relativedelta(days=3)).strftime('%Y-%m-%d')"/>
+        <field name="loan_date" eval="(DateTime.today() - relativedelta(days=30)).strftime('%Y-%m-%d')"/>
         <field name="state">active</field>
     </record>
-    <record id="loan_dune_taras" model="library.loan">
+    <record id="loan_dune_taras_overdue" model="library.loan">
         <field name="copy_id" ref="copy_dune_001"/>
         <field name="member_id" ref="member_taras"/>
-        <field name="loan_date" eval="(DateTime.today() - relativedelta(days=8)).strftime('%Y-%m-%d')"/>
+        <field name="loan_date" eval="(DateTime.today() - relativedelta(days=20)).strftime('%Y-%m-%d')"/>
         <field name="state">active</field>
     </record>
-    <record id="loan_pride_iryna" model="library.loan">
+    <record id="loan_pride_iryna_returned" model="library.loan">
         <field name="copy_id" ref="copy_pride_001"/>
         <field name="member_id" ref="member_iryna"/>
         <field name="loan_date" eval="(DateTime.today() - relativedelta(days=25)).strftime('%Y-%m-%d')"/>
         <field name="return_date" eval="(DateTime.today() - relativedelta(days=9)).strftime('%Y-%m-%d')"/>
         <field name="state">returned</field>
     </record>
-    <record id="loan_1984_taras" model="library.loan">
+    <record id="loan_1984_taras_active" model="library.loan">
         <field name="copy_id" ref="copy_1984_001"/>
         <field name="member_id" ref="member_taras"/>
-        <field name="loan_date" eval="(DateTime.today() - relativedelta(days=2)).strftime('%Y-%m-%d')"/>
+        <field name="loan_date" eval="(DateTime.today() - relativedelta(days=5)).strftime('%Y-%m-%d')"/>
+        <field name="state">active</field>
+    </record>
+    <record id="loan_little_prince_oksana_active" model="library.loan">
+        <field name="copy_id" ref="copy_little_prince_001"/>
+        <field name="member_id" ref="member_oksana"/>
+        <field name="loan_date" eval="(DateTime.today() - relativedelta(days=18)).strftime('%Y-%m-%d')"/>
+        <field name="state">active</field>
+    </record>
+    <record id="loan_war_andrii_returned" model="library.loan">
+        <field name="copy_id" ref="copy_war_001"/>
+        <field name="member_id" ref="member_andrii"/>
+        <field name="loan_date" eval="(DateTime.today() - relativedelta(days=40)).strftime('%Y-%m-%d')"/>
+        <field name="return_date" eval="(DateTime.today() - relativedelta(days=20)).strftime('%Y-%m-%d')"/>
+        <field name="state">returned</field>
+    </record>
+    <record id="loan_gatsby_oksana_returned" model="library.loan">
+        <field name="copy_id" ref="copy_gatsby_001"/>
+        <field name="member_id" ref="member_oksana"/>
+        <field name="loan_date" eval="(DateTime.today() - relativedelta(days=35)).strftime('%Y-%m-%d')"/>
+        <field name="return_date" eval="(DateTime.today() - relativedelta(days=18)).strftime('%Y-%m-%d')"/>
+        <field name="state">returned</field>
+    </record>
+    <record id="loan_catcher_iryna_active" model="library.loan">
+        <field name="copy_id" ref="copy_catcher_001"/>
+        <field name="member_id" ref="member_iryna"/>
+        <field name="loan_date" eval="(DateTime.today() - relativedelta(days=3)).strftime('%Y-%m-%d')"/>
         <field name="state">active</field>
     </record>
 </odoo>
